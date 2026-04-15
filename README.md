@@ -147,6 +147,8 @@ DB_NAME=exam_system
 PORT=5000
 ```
 
+For Azure OpenAI grading, add the `AZURE_OPENAI_*` variables described in `CLAUDE.md`. **Grades are not guaranteed identical on every run** for the same text (LLM sampling). Optional **`GRADING_SEED`** in `.env` can improve repeatability when your deployment supports the API `seed` parameter.
+
 ### 2. Frontend Setup
 
 ```bash

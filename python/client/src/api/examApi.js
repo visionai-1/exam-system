@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = 'http://localhost:5000'
+const API_BASE_URL = 'http://localhost:5001'
 
 export const fetchQuestions = async () => {
     try {
@@ -21,6 +21,16 @@ export const submitAnswers = async (studentId, answers) => {
         return response.data
     } catch (error) {
         console.error('Error submitting answers:', error)
+        throw error
+    }
+}
+
+export const fetchSubmission = async (submissionId) => {
+    try {
+        const response = await axios.get(`${API_BASE_URL}/submission/${submissionId}`)
+        return response.data
+    } catch (error) {
+        console.error('Error fetching submission:', error)
         throw error
     }
 }

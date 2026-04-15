@@ -1,13 +1,16 @@
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Load python/server/.env before any module reads os.environ (works from any cwd).
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
 from flask import Flask, jsonify, request
 from flask_cors import CORS
-from dotenv import load_dotenv
 import os
 from db.database import init_db, get_db
 from routes.questions import questions_bp
 from routes.submissions import submissions_bp
-
-# Load environment variables
-load_dotenv()
 
 app = Flask(__name__)
 CORS(app)

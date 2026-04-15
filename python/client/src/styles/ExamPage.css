@@ -1,9 +1,60 @@
 .exam-page {
+  position: relative;
   background: white;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 30px;
   margin: 20px 0;
+}
+
+/* Sit above the primary action (Submit / Take Exam Again) instead of dead-center */
+.exam-analyzing-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(100px, 16vh, 168px);
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 8px;
+  backdrop-filter: blur(2px);
+}
+
+.exam-analyzing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 36px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e8e8e8;
+}
+
+.exam-analyzing-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #2e7d32;
+  border-radius: 50%;
+  animation: exam-spin 0.75s linear infinite;
+}
+
+.exam-analyzing-label {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 0.02em;
+}
+
+@keyframes exam-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .exam-header {

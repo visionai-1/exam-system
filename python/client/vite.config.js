@@ -7,8 +7,9 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      '/questions': 'http://localhost:5000',
-      '/submit': 'http://localhost:5000'
+      '/questions': 'http://localhost:5001',
+      '/submit': 'http://localhost:5001',
+      '/submission': 'http://localhost:5001'
     }
   }
 })
